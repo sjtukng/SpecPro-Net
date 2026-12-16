@@ -1,0 +1,85 @@
+{
+  "args": {
+    "epochs": 3,
+    "batch_size": 6,
+    "lr": 0.0001,
+    "img_size": 672,
+    "eval_every": 1,
+    "resume": "checkpoints/specpro_haar_nogram_cxcywh_s1_last.pth",
+    "tag": "haar_nogram_cxcywh_s2",
+    "stem_type": "haar",
+    "anchor_mode": "ortho_align_nogram",
+    "fusion_mode": "gated",
+    "box_param": "cxcywh",
+    "save_dir": "checkpoints",
+    "log_json": "results/train_haar_nogram_cxcywh_s2.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "sec": 243.84,
+      "lr": 8.2e-05,
+      "loss": 3.2841,
+      "obj": 0.2205,
+      "box": 0.4875,
+      "nce": 2.7561,
+      "ring": 0.0687,
+      "l24": 0.0231,
+      "ref": 0.3204,
+      "val": {
+        "AP": 23.008,
+        "AP50": 42.206,
+        "APs": 14.267,
+        "APm": 31.341,
+        "APl": 32.481,
+        "rec_tiny": 52.24,
+        "rec_small": 79.16,
+        "rec_all": 88.68
+      }
+    },
+    {
+      "epoch": 2,
+      "sec": 243.17,
+      "lr": 3.2e-05,
+      "loss": 3.2398,
+      "obj": 0.2139,
+      "box": 0.4735,
+      "nce": 2.7473,
+      "ring": 0.0581,
+      "l24": 0.0238,
+      "ref": 0.3152,
+      "val": {
+        "AP": 23.558,
+        "AP50": 42.99,
+        "APs": 15.89,
+        "APm": 32.474,
+        "APl": 32.095,
+        "rec_tiny": 45.77,
+        "rec_small": 80.93,
+        "rec_all": 88.5
+      }
+    },
+    {
+      "epoch": 3,
+      "sec": 243.11,
+      "lr": 5e-06,
+      "loss": 3.1541,
+      "obj": 0.2056,
+      "box": 0.4545,
+      "nce": 2.6867,
+      "ring": 0.0458,
+      "l24": 0.0245,
+      "ref": 0.3115,
+      "val": {
+        "AP": 24.282,
+        "AP50": 43.769,
+        "APs": 15.565,
+        "APm": 33.898,
+        "APl": 33.423,
+        "rec_tiny": 47.76,
+        "rec_small": 80.93,
+        "rec_all": 88.93
+      }
+    }
+  ]
+}

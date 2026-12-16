@@ -1,0 +1,76 @@
+{
+  "ckpt": "checkpoints/specpro_haar_cxcywh_s2_best.pth",
+  "model_cfg": {
+    "dino_dim": 1024,
+    "fpn_dim": 256,
+    "proto_dim": 256,
+    "stem_type": "haar",
+    "anchor_mode": "ortho_reg",
+    "box_param": "cxcywh"
+  },
+  "scenes": {
+    "dior": {
+      "total_gt": 45,
+      "native_coco_rpn": {
+        "tp": 0,
+        "missed": 45,
+        "fp": 24,
+        "total_gt": 45
+      },
+      "anyup_specpro_rpn": {
+        "tp": 29,
+        "missed": 16,
+        "fp": 36,
+        "total_gt": 45
+      },
+      "specpro_ft_proto_mask": {
+        "tp": 36,
+        "missed": 9,
+        "fp": 29,
+        "total_gt": 45
+      }
+    },
+    "aitod": {
+      "total_gt": 44,
+      "native_coco_rpn": {
+        "tp": 1,
+        "missed": 43,
+        "fp": 62,
+        "total_gt": 44
+      },
+      "anyup_specpro_rpn": {
+        "tp": 14,
+        "missed": 30,
+        "fp": 51,
+        "total_gt": 44
+      },
+      "specpro_ft_proto_mask": {
+        "tp": 27,
+        "missed": 17,
+        "fp": 38,
+        "total_gt": 44
+      }
+    },
+    "dota": {
+      "total_gt": 51,
+      "native_coco_rpn": {
+        "tp": 4,
+        "missed": 47,
+        "fp": 61,
+        "total_gt": 51
+      },
+      "anyup_specpro_rpn": {
+        "tp": 31,
+        "missed": 20,
+        "fp": 34,
+        "total_gt": 51
+      },
+      "specpro_ft_proto_mask": {
+        "tp": 30,
+        "missed": 21,
+        "fp": 35,
+        "total_gt": 51
+      }
+    }
+  }
+}

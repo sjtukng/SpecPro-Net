@@ -1,0 +1,36 @@
+# Python / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Model checkpoints & large binary artifacts (distribute via GitHub Releases / Hugging Face)
+checkpoints/*.pth
+checkpoints/*.pt
+checkpoints/*.bin
+checkpoints/*.safetensors
+*.tar
+*.tar.gz
+*.zip
+
+# Local datasets & caches
+data/
+datasets/
+data_root/
+third_party/
+.cache/
+
+# Generated scratch / manuscript drafts / logs
+scratch/
+manuscript/
+logs/
+*.log
+*.aux
+*.bbl
+*.blg
+.DS_Store
+Thumbs.db

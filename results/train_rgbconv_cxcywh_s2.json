@@ -1,0 +1,84 @@
+{
+  "args": {
+    "epochs": 3,
+    "batch_size": 6,
+    "lr": 0.0001,
+    "img_size": 672,
+    "eval_every": 1,
+    "resume": "/mnt/ssd2/specpro_root/projects/specpro_fsod_2026/checkpoints/specpro_rgbconv_cxcywh_s1_last.pth",
+    "tag": "rgbconv_cxcywh_s2",
+    "stem_type": "rgb_conv",
+    "anchor_mode": "ortho_reg",
+    "box_param": "cxcywh",
+    "save_dir": "/mnt/ssd2/specpro_root/projects/specpro_fsod_2026/checkpoints",
+    "log_json": "/mnt/ssd2/specpro_root/projects/specpro_fsod_2026/results/train_rgbconv_cxcywh_s2.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "sec": 416.89,
+      "lr": 8.2e-05,
+      "loss": 3.2825,
+      "obj": 0.2205,
+      "box": 0.4885,
+      "nce": 2.7481,
+      "ring": 0.0631,
+      "l24": 0.023,
+      "ref": 0.3246,
+      "val": {
+        "AP": 23.318,
+        "AP50": 42.03,
+        "APs": 14.866,
+        "APm": 31.187,
+        "APl": 28.939,
+        "rec_tiny": 55.14,
+        "rec_small": 82.15,
+        "rec_all": 87.53
+      }
+    },
+    {
+      "epoch": 2,
+      "sec": 291.97,
+      "lr": 3.2e-05,
+      "loss": 3.2218,
+      "obj": 0.2143,
+      "box": 0.4707,
+      "nce": 2.7224,
+      "ring": 0.0522,
+      "l24": 0.0244,
+      "ref": 0.3194,
+      "val": {
+        "AP": 25.031,
+        "AP50": 43.913,
+        "APs": 15.93,
+        "APm": 33.039,
+        "APl": 32.529,
+        "rec_tiny": 55.56,
+        "rec_small": 84.84,
+        "rec_all": 88.2
+      }
+    },
+    {
+      "epoch": 3,
+      "sec": 292.6,
+      "lr": 5e-06,
+      "loss": 3.1533,
+      "obj": 0.2065,
+      "box": 0.4562,
+      "nce": 2.6739,
+      "ring": 0.0445,
+      "l24": 0.0252,
+      "ref": 0.3155,
+      "val": {
+        "AP": 26.11,
+        "AP50": 44.898,
+        "APs": 15.906,
+        "APm": 34.001,
+        "APl": 35.008,
+        "rec_tiny": 53.91,
+        "rec_small": 83.69,
+        "rec_all": 87.96
+      }
+    }
+  ]
+}

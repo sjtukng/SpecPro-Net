@@ -1,0 +1,430 @@
+{
+  "canonical_source_checkpoint": {
+    "path": "checkpoints/specpro_haar_cxcywh_s2_best.pth",
+    "sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd",
+    "config": {
+      "box_param": "cxcywh",
+      "stem_type": "haar_3stage",
+      "anchor_mode": "ortho_reg",
+      "fusion_mode": "gated",
+      "dual_space_mode": "uniform_0.5",
+      "ft_mode_k_ge_5": "proto_only (steps=65, lr=6e-5, rpn_lr_mult=0.50, rpn_w=0.45, adapt_rng_seed=42)",
+      "ft_mode_k_1": "strictly_frozen_tf"
+    }
+  },
+  "manuscript_tables": {
+    "Table_I_controlled_diagnostics_and_gtclean": {
+      "json_files": [
+        "results/diag_gtclean_cxcywh.json",
+        "results/diag_controlled_ring_anyup_cxcywh.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    },
+    "Table_II_dior_5seed_and_official": {
+      "json_files": [
+        "results/unified_tfabl_dior.json",
+        "results/unified_ft_dior.json",
+        "results/modern_defrcn_faithful_dior.json",
+        "results/modern_cdvito_dior.json",
+        "results/ctrl5_dior.json",
+        "results/ctrl5_specprorpn_cxcywh_dior.json",
+        "results/official_dior_cxcywh.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    },
+    "Table_III_aitod_5seed": {
+      "json_files": [
+        "results/unified_tfabl_aitod.json",
+        "results/unified_ft_aitod.json",
+        "results/modern_defrcn_faithful_aitod.json",
+        "results/modern_cdvito_aitod.json",
+        "results/ctrl5_aitod.json",
+        "results/ctrl5_specprorpn_cxcywh_aitod.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    },
+    "Table_IV_dota_parent_and_10s_apt": {
+      "json_files": [
+        "results/unified_tfabl_dota.json",
+        "results/unified_ft_dota.json",
+        "results/modern_defrcn_faithful_dota.json",
+        "results/modern_cdvito_dota.json",
+        "results/ctrl5_dota.json",
+        "results/ctrl5_specprorpn_cxcywh_dota.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    },
+    "Table_V_proposal_recall_and_locked_recognition": {
+      "json_files": [
+        "results/r3_proposal_recall.json",
+        "results/r4_timing_and_audits.json",
+        "results/r3_locked_recog_dior.json",
+        "results/r3_locked_recog_aitod.json",
+        "results/r3_locked_recog_dota.json",
+        "results/r7_stem_protomask_dior.json",
+        "results/r7_stem_protomask_aitod.json",
+        "results/r7_stem_protomask_dota.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    },
+    "Table_VI_retrained_coco4500_architecture_ablations": {
+      "json_files": [
+        "results/retrained_5seed_dior.json",
+        "results/retrained_5seed_aitod.json",
+        "results/retrained_5seed_dota.json",
+        "results/r3_static_vs_gated_dior.json",
+        "results/r3_static_vs_gated_aitod.json",
+        "results/r3_static_vs_gated_dota.json",
+        "results/r3_nogram_dior.json",
+        "results/r3_nogram_aitod.json",
+        "results/r3_nogram_dota.json",
+        "results/r5_source_id_audit.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    },
+    "Table_VII_single_ckpt_protomask_dual_and_masking": {
+      "json_files": [
+        "results/unified_tfabl_dior.json",
+        "results/unified_tfabl_aitod.json",
+        "results/unified_tfabl_dota.json",
+        "results/r4_protomask_dualspace_dior.json",
+        "results/r4_protomask_dualspace_aitod.json",
+        "results/r4_protomask_dualspace_dota.json",
+        "results/unified_ft_dior.json",
+        "results/unified_ft_aitod.json",
+        "results/unified_ft_dota.json",
+        "results/r3_locked_recog_dior.json",
+        "results/r3_locked_recog_aitod.json",
+        "results/r3_locked_recog_dota.json",
+        "results/r7_stem_protomask_dior.json",
+        "results/r7_stem_protomask_aitod.json",
+        "results/r7_stem_protomask_dota.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd",
+      "r7_stem_protomask_audit": {
+        "dior": {
+          "checkpoints": {
+            "haar": {
+              "path": "checkpoints/specpro_haar_cxcywh_s2_best.pth",
+              "sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd",
+              "model_cfg": {
+                "dino_dim": 1024,
+                "fpn_dim": 256,
+                "proto_dim": 256,
+                "stem_type": "haar",
+                "anchor_mode": "ortho_reg",
+                "box_param": "cxcywh"
+              }
+            },
+            "rgbconv": {
+              "path": "checkpoints/specpro_rgbconv_cxcywh_s2_best.pth",
+              "sha256": "8f61eb096b2899af629c00aae408b7c4c2973754062ae54e2b010d1b8ba12038",
+              "model_cfg": {
+                "dino_dim": 1024,
+                "fpn_dim": 256,
+                "proto_dim": 256,
+                "stem_type": "rgb_conv",
+                "anchor_mode": "ortho_reg",
+                "box_param": "cxcywh"
+              }
+            }
+          },
+          "support_sha256": {
+            "5s_s42": "c86e1023a05c078f57d69ea9689c1975c94d17bad171b07d6867db62fbb378d8",
+            "5s_s1234": "cdab42da0e0111fc768562831c2976c1bd06adcb8bc7cd97502d98491d61d4db",
+            "5s_s2023": "1a5faf627a7bb8c55c4fdf64853156ba1296bda4692d79fe1a3cad220945a153",
+            "5s_s7": "7188ae85793bb9cf2572811e1f727861407478be54a508f1ff8221d576186e30",
+            "5s_s99": "0369438e1865b10f336538568f7561f775cfc4436940f42dbcc7c419909ac32b",
+            "10s_s42": "9bb647c057a399b16f34dcd5819251b7bb8059f53032d36454f0dfa95248bde9",
+            "10s_s1234": "ba8397560d95f14157ed323943d8b55dbb4d793da002ef620c3131a24182dc82",
+            "10s_s2023": "54be0b050ab78c5fb29ece04c7283ea8fcc135c2db076c35eabb5cfb46c9425f",
+            "10s_s7": "6d1e95ee560bbbf255686c7e03e1619b51c8321300fedeecc9670a64dc6f2904",
+            "10s_s99": "91df868cb624c6cc4019c6a7d270f9aa41c33d0eb00395612a6a283943a7efbb"
+          }
+        },
+        "aitod": {
+          "checkpoints": {
+            "haar": {
+              "path": "checkpoints/specpro_haar_cxcywh_s2_best.pth",
+              "sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd",
+              "model_cfg": {
+                "dino_dim": 1024,
+                "fpn_dim": 256,
+                "proto_dim": 256,
+                "stem_type": "haar",
+                "anchor_mode": "ortho_reg",
+                "box_param": "cxcywh"
+              }
+            },
+            "rgbconv": {
+              "path": "checkpoints/specpro_rgbconv_cxcywh_s2_best.pth",
+              "sha256": "8f61eb096b2899af629c00aae408b7c4c2973754062ae54e2b010d1b8ba12038",
+              "model_cfg": {
+                "dino_dim": 1024,
+                "fpn_dim": 256,
+                "proto_dim": 256,
+                "stem_type": "rgb_conv",
+                "anchor_mode": "ortho_reg",
+                "box_param": "cxcywh"
+              }
+            }
+          },
+          "support_sha256": {
+            "5s_s42": "46c3ff6480ffa13da7749c9388dbb9be7e8a36554e9d11e70f96716d46ec80b4",
+            "5s_s1234": "a532d365a993f47156508991e9b2e6dca878a5c1668992485b335854efa26833",
+            "5s_s2023": "9748252d8e09c6c158049a4a1aca1e9b160bccf13401ea4541984ed97dec65f3",
+            "5s_s7": "dccdfd0b30c4084239539ac17e0bb7f427e588d70c2c0df19fbee8ebf7d4153e",
+            "5s_s99": "be7ba3bbb54a5b6db18da3d154eb02ee89f5c10334326d334a8a73b062c2f4da",
+            "10s_s42": "09898e8ff3330c0afee292dc3dc3176a5cbfba8ff56b461835bdd67ec95c33e0",
+            "10s_s1234": "44d133297d6ed205846fb5df994a931c3fb2669f38c3fd746f76c76fd57b1125",
+            "10s_s2023": "af7cd794d83a42c2904af89c941dd09a857c7d02bd7156a5b029aad682f2d6e9",
+            "10s_s7": "9dc1621a46314628b2717a9ded977c766ae2e1c880c8a6810c22d2a574eef23d",
+            "10s_s99": "11727b33f8e7efba161c4aed4f21149fce26cd3771ef280bc473e857458af30e"
+          }
+        },
+        "dota": {
+          "checkpoints": {
+            "haar": {
+              "path": "checkpoints/specpro_haar_cxcywh_s2_best.pth",
+              "sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd",
+              "model_cfg": {
+                "dino_dim": 1024,
+                "fpn_dim": 256,
+                "proto_dim": 256,
+                "stem_type": "haar",
+                "anchor_mode": "ortho_reg",
+                "box_param": "cxcywh"
+              }
+            },
+            "rgbconv": {
+              "path": "checkpoints/specpro_rgbconv_cxcywh_s2_best.pth",
+              "sha256": "8f61eb096b2899af629c00aae408b7c4c2973754062ae54e2b010d1b8ba12038",
+              "model_cfg": {
+                "dino_dim": 1024,
+                "fpn_dim": 256,
+                "proto_dim": 256,
+                "stem_type": "rgb_conv",
+                "anchor_mode": "ortho_reg",
+                "box_param": "cxcywh"
+              }
+            }
+          },
+          "support_sha256": {
+            "5s_s42": "5ab39d47e87fcff55d6a4e69b01e0e2e1a8f08f35ee14c0a3c0ee07bd87f7e2b",
+            "5s_s1234": "72b02666e14cf46a5470b680aaa65147b04c1b5d248cee7a4f3349bc26400821",
+            "5s_s2023": "cb4587dff60d6420334a6b98e4055e39484e7d64029b4c504115f65a704080f2",
+            "5s_s7": "ae4a9b96213d03c6943aef7edf48045dbcd401c2f0117fb7f55a0427a5b8ec1c",
+            "5s_s99": "b62d6f137c3a1445a0779a0cdd51b389ca8ba39c46c4374b30a38d3d7da6f1b7",
+            "10s_s42": "0eea5d0ad2e59690a7f4293bbafe1d63e34c0f58db32459b83023884b46f3248",
+            "10s_s1234": "4e0541c7515d9713390ca1ccd6a4bc57f0cf64c1a29de8ce985432da0178c8d7",
+            "10s_s2023": "5cfc73b218a64734b340766c26db1e956c97957f69d24d0f2371823174437280",
+            "10s_s7": "18c204a52d82c7d3413281803d9b8b4db7432cd90150e5ead6f837e98dd47efd",
+            "10s_s99": "bd18011fb7fca2d144a0f7f447f36929ce7694afc61ad30a836216f93298e65c"
+          }
+        }
+      }
+    },
+    "Table_VIII_gate_and_ring_sensitivity": {
+      "json_files": [
+        "results/unified_tfabl_dior.json",
+        "results/unified_tfabl_aitod.json",
+        "results/unified_tfabl_dota.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    },
+    "Table_IX_resolution_scaling_and_vram": {
+      "json_files": [
+        "results/res_scaling_cxcywh.json",
+        "results/r6_real_proto_uniform_timing.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    },
+    "Table_X_code_exact_hyperparameters": {
+      "json_files": [
+        "results/unified_tfabl_dior.json",
+        "results/unified_ft_dior.json",
+        "results/r4_timing_and_audits.json"
+      ],
+      "ckpt_sha256": "59eb7b6f8709a79ba6e6f964e6edee848c13890454b2fcde45ec201826daa2bd"
+    }
+  },
+  "manuscript_figures": {
+    "Fig_1_root_cause_diagnostics": {
+      "file": "figures/fig1_root_cause_diagnostics.pdf",
+      "script": "scripts/plot_controlled_diagnostics_v2.py",
+      "json_files": [
+        "results/diag_gtclean_cxcywh.json"
+      ]
+    },
+    "Fig_2_specpro_architecture_3phase": {
+      "file": "figures/fig_arch_specpro.pdf",
+      "script": "scripts/plot_architecture_diagram.py"
+    },
+    "Fig_3_coco_val452_convergence": {
+      "file": "figures/fig3_coco_curriculum_convergence.pdf",
+      "script": "scripts/plot_training_curves.py",
+      "json_files": [
+        "results/train_haar_cxcywh_s1.json",
+        "results/train_haar_cxcywh_s2.json",
+        "results/train_noanc_cxcywh_s1.json",
+        "results/train_noanc_cxcywh_s2.json",
+        "results/train_rgbconv_cxcywh_s1.json",
+        "results/train_rgbconv_cxcywh_s2.json",
+        "results/train_unreganc_cxcywh_s1.json",
+        "results/train_unreganc_cxcywh_s2.json",
+        "results/train_haar_static_cxcywh_s1.json",
+        "results/train_haar_static_cxcywh_s2.json",
+        "results/train_haar_nogram_cxcywh_s1.json",
+        "results/train_haar_nogram_cxcywh_s2.json",
+        "results/coco_train_s1_448.json",
+        "results/coco_train_s2_672.json",
+        "results/r5_source_id_audit.json"
+      ]
+    },
+    "Fig_4_full_benchmark_curves": {
+      "file": "figures/fig4_full_benchmark_and_ablations.pdf",
+      "script": "scripts/plot_tpami_revision_figures.py",
+      "json_files": [
+        "results/unified_tfabl_dior.json",
+        "results/unified_tfabl_aitod.json",
+        "results/unified_tfabl_dota.json",
+        "results/unified_ft_dior.json",
+        "results/unified_ft_aitod.json",
+        "results/unified_ft_dota.json",
+        "results/ctrl5_specprorpn_cxcywh_dior.json",
+        "results/ctrl5_specprorpn_cxcywh_aitod.json",
+        "results/ctrl5_specprorpn_cxcywh_dota.json",
+        "results/ctrl5_dior.json",
+        "results/ctrl5_aitod.json",
+        "results/ctrl5_dota.json",
+        "results/modern_cdvito_dior.json",
+        "results/modern_cdvito_aitod.json",
+        "results/modern_cdvito_dota.json",
+        "results/modern_defrcn_faithful_dior.json",
+        "results/modern_defrcn_faithful_aitod.json",
+        "results/modern_defrcn_faithful_dota.json"
+      ]
+    },
+    "Fig_5_sensitivity_and_pareto": {
+      "file": "figures/fig6_sensitivity_and_pareto.pdf",
+      "script": "scripts/plot_tpami_revision_figures.py",
+      "json_files": [
+        "results/retrained_5seed_dior.json",
+        "results/retrained_5seed_aitod.json",
+        "results/retrained_5seed_dota.json",
+        "results/unified_tfabl_dior.json",
+        "results/unified_ft_dior.json",
+        "results/unified_ft_aitod.json",
+        "results/unified_ft_dota.json",
+        "results/res_scaling_cxcywh.json",
+        "results/modern_cdvito_dior.json",
+        "results/r6_real_proto_uniform_timing.json"
+      ]
+    },
+    "Fig_6_qualitative_visualizations": {
+      "file": "figures/fig5_qualitative_visualizations.pdf",
+      "script": "scripts/plot_qualitative_grid.py",
+      "json_files": [
+        "results/qualitative_counts_cxcywh.json",
+        "results/r4_timing_and_audits.json"
+      ],
+      "counts": {
+        "dior": {
+          "total_gt": 45,
+          "native_coco_rpn": {
+            "tp": 0,
+            "missed": 45,
+            "fp": 24,
+            "total_gt": 45
+          },
+          "anyup_specpro_rpn": {
+            "tp": 29,
+            "missed": 16,
+            "fp": 36,
+            "total_gt": 45
+          },
+          "specpro_ft_proto_mask": {
+            "tp": 36,
+            "missed": 9,
+            "fp": 29,
+            "total_gt": 45
+          }
+        },
+        "aitod": {
+          "total_gt": 44,
+          "native_coco_rpn": {
+            "tp": 1,
+            "missed": 43,
+            "fp": 62,
+            "total_gt": 44
+          },
+          "anyup_specpro_rpn": {
+            "tp": 14,
+            "missed": 30,
+            "fp": 51,
+            "total_gt": 44
+          },
+          "specpro_ft_proto_mask": {
+            "tp": 27,
+            "missed": 17,
+            "fp": 38,
+            "total_gt": 44
+          }
+        },
+        "dota": {
+          "total_gt": 51,
+          "native_coco_rpn": {
+            "tp": 4,
+            "missed": 47,
+            "fp": 61,
+            "total_gt": 51
+          },
+          "anyup_specpro_rpn": {
+            "tp": 31,
+            "missed": 20,
+            "fp": 34,
+            "total_gt": 51
+          },
+          "specpro_ft_proto_mask": {
+            "tp": 30,
+            "missed": 21,
+            "fp": 35,
+            "total_gt": 51
+          }
+        }
+      },
+      "scenes_verified": {
+        "dior": {
+          "file_name": "05899.jpg",
+          "image_id": 5899,
+          "total_gt": 45,
+          "category_counts": {
+            "ship": 43,
+            "bridge": 2
+          }
+        },
+        "aitod": {
+          "file_name": "1436__600_600.png",
+          "image_id": 139,
+          "total_gt": 44,
+          "category_counts": {
+            "vehicle": 44
+          }
+        },
+        "dota": {
+          "chip_file": "P0199__r001_c000.png",
+          "parent_id": 199,
+          "total_gt": 51,
+          "category_counts": {
+            "small-vehicle": 36,
+            "tennis-court": 15
+          }
+        }
+      }
+    }
+  },
+  "data_split_manifest": {
+    "path": "configs/support_and_dota_isolation_manifest.json",
+    "sha256": "c39970650bb7e72d77f5658f5828b9d14651cbf01ac1ddc9947993d4d711c983"
+  }
+}

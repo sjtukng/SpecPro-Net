@@ -1,0 +1,81 @@
+{
+  "args": {
+    "epochs": 3,
+    "batch_size": 6,
+    "lr": 0.0001,
+    "img_size": 672,
+    "eval_every": 1,
+    "resume": "checkpoints/specpro_s1_448_last.pth",
+    "tag": "s2_672",
+    "save_dir": "checkpoints",
+    "log_json": "results/coco_train_s2_672.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "sec": 233.3,
+      "lr": 8.8e-05,
+      "loss": 3.4193,
+      "obj": 0.2238,
+      "box": 0.5511,
+      "nce": 2.8093,
+      "ring": 0.0821,
+      "l24": 0.022,
+      "ref": 0.3257,
+      "val": {
+        "AP": 22.246,
+        "AP50": 41.752,
+        "APs": 14.056,
+        "APm": 31.188,
+        "APl": 29.62,
+        "rec_tiny": 43.28,
+        "rec_small": 77.83,
+        "rec_all": 88.4
+      }
+    },
+    {
+      "epoch": 2,
+      "sec": 245.04,
+      "lr": 3.6e-05,
+      "loss": 3.3612,
+      "obj": 0.2189,
+      "box": 0.5378,
+      "nce": 2.7652,
+      "ring": 0.0735,
+      "l24": 0.023,
+      "ref": 0.323,
+      "val": {
+        "AP": 23.988,
+        "AP50": 43.82,
+        "APs": 15.186,
+        "APm": 32.048,
+        "APl": 31.746,
+        "rec_tiny": 40.8,
+        "rec_small": 80.04,
+        "rec_all": 89.25
+      }
+    },
+    {
+      "epoch": 3,
+      "sec": 255.64,
+      "lr": 5e-06,
+      "loss": 3.2795,
+      "obj": 0.2089,
+      "box": 0.5192,
+      "nce": 2.716,
+      "ring": 0.0583,
+      "l24": 0.0232,
+      "ref": 0.3161,
+      "val": {
+        "AP": 24.831,
+        "AP50": 44.98,
+        "APs": 15.396,
+        "APm": 32.992,
+        "APl": 32.721,
+        "rec_tiny": 40.8,
+        "rec_small": 78.94,
+        "rec_all": 89.31
+      }
+    }
+  ]
+}
