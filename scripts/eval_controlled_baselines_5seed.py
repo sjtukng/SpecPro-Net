@@ -423,7 +423,7 @@ def main():
     args = parser.parse_args()
 
     device = "cuda:0"
-    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
     spec = get_dataset_spec(args.dataset)
     methods = list(args.methods)
     need_coco_rpn = any(m in methods for m in ("tfa_cos_r50", "native_coco_rpn", "anyup_coco_rpn"))

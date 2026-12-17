@@ -58,7 +58,7 @@ def _eval_worker(task):
 
 @torch.no_grad()
 def verify_coco_val500(base_ckpt, device="cuda:0"):
-    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
     coco = COCO(f"{data_prefix}/datasets/COCO2017_K/annotations/instances_val2017.json")
     img_dir = f"{data_prefix}/datasets/COCO2017_K/val2017"
     cat_ids = sorted(coco.getCatIds())
@@ -264,7 +264,7 @@ def eval_defrcn_faithful(base_ckpt, dataset, shots, seeds, eval_size=896, pcb_al
     is_dota = dataset == "dota"
     chip_meta = None
     if is_dota:
-        data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+        data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
         chips = json.load(open(spec["chips_json"], "r"))["chips"]
         chip_meta = {}
         query_items = []

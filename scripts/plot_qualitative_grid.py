@@ -217,7 +217,7 @@ def draw_tp_fp(ax, img, gt_boxes, dets, gt_cids, title, thr=0.28, max_vis=65):
 def pick_dota_chip(spec, coco_gt):
     chips = json.load(open(spec["chips_json"]))["chips"]
     best_chip, best_gt, best_cids, best_cnt = None, None, None, -1
-    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
     for c in chips[:400]:
         pid = c["parent_id"]
         ox, oy, cw, ch = c["x"], c["y"], c["width"], c["height"]

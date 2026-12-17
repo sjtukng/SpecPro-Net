@@ -425,6 +425,8 @@
   },
   "data_split_manifest": {
     "path": "configs/support_and_dota_isolation_manifest.json",
-    "sha256": "c39970650bb7e72d77f5658f5828b9d14651cbf01ac1ddc9947993d4d711c983"
+    "sha256": "39806df969e0994a809f07fc3160946be23c0165b696604c3de8c4e5fa9dc0d1",
+    "historical_unsanitized_sha256": "c39970650bb7e72d77f5658f5828b9d14651cbf01ac1ddc9947993d4d711c983",
+    "sanitization_note": "54 absolute local path prefixes were normalized to relative paths for public release; all support IDs, split digests, and benchmark metrics are identical."
   }
 }

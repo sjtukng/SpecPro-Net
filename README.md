@@ -18,7 +18,7 @@ Key components:
 - **FSC-Upsampler & Gram-Regularized L24 Anchor** (`src/specpro_net.py`): Fuses stride-14 DINOv2 (`F_12`, `F_24`) semantics with a high-resolution spatial-frequency stream (`SpecStem` with orthonormal 2D Haar DWT, or approximately parameter-matched `RGBConvStem` control) across strides `{4, 8, 16, 32}` and anchors prototype maps `M_l` to interpolated `W_anc F_24`.
 - **Signed-Offset (`cxcywh`) NWD-FCOS Proposal Head & Optional `BoxRefine`** (`src/specpro_net.py`, `src/specpro_losses.py`): Eliminates non-negative `(l, t, r, b)` regression conflicts under relaxed tiny-box assignment (`1.5 s_l`) using unbounded signed center offsets and combined NWD–GIoU localization quality supervision.
 - **LRD-Proto & Equal-0.5 Dual-Space Recognition** (`src/specpro_adapt.py`): Pools Gaussian-weighted foreground cores and bottom-60% outer-ring background tokens (`k=58/96` semantic, `k=43/72` L24) for scale- and bleed-adaptive background projection with equal-0.5 dual-space matching.
-- **Sparse-Safe Adaptation (`Proto-Mask`)** (`src/specpro_adapt.py`): Keeps detector weights strictly frozen at `K = 1` and applies a static two-threshold safety mask `(p_obj >= 0.08, sim >= 0.38)` over `65` AdamW steps at `K >= 5` to suppress potentially unannotated co-occurring targets from acting as false background negatives.
+- **Sparse-Safe Adaptation (`Proto-Mask`)** (`src/specpro_adapt.py`): Keeps detector weights strictly frozen at `K = 1` and applies a static two-threshold safety mask `(p_obj >= 0.08, sim >= 0.38)` over `65` AdamW steps at `K >= 5` to suppress potentially unannotated co-occurring targets from acting as false background negatives. (The internal density-adaptive `SPA` control in `src/specpro_adapt.py` additionally masks locations where `p_obj >= tau_levels[lvl_i]`, with `tau_levels` interpolated from support-set tiny-object density `rho_tiny`.)
 
 ---
 
@@ -59,6 +59,8 @@ SpecPro-Net/
 │   ├── eval_r5_audits.py                 # Source Set A/B audit, OOB geometry coverage & real-proto single-head timing
 │   ├── eval_r7_rgb_protomask.py          # Matched Set A Haar vs. RGB-Conv under Proto-Mask (Table VII-d)
 │   ├── eval_retrained_models_5seed.py    # Retrained COCO-4,500 architecture/anchor/box ablations (Table VI)
+│   ├── eval_tpami_revision_suite.py      # Shared COCOeval detailed metrics & multi-seed summary utilities
+│   ├── exp_controlled_masking_and_paired_abl.py # Paired Student-t stats & masking/ablation harness
 │   ├── eval_resolution_scaling.py        # 448..1120 px resolution-throughput scaling (Table IX)
 │   ├── eval_controlled_baselines_5seed.py# TFA-Cosine, Native/AnyUp + COCO-RPN / SpecPro-RPN controls
 │   ├── train_and_eval_modern_baselines.py# SimpleFPN-TF/FT (DE-ViT/CD-ViTO-inspired) & DeFRCN baselines
@@ -87,29 +89,50 @@ pip install -r requirements.txt
 
 ### Pretrained Backbones & Datasets
 1. **DINOv2-ViT-L/14**: Download `dinov2_vitl14_pretrain.pth` and the `facebookresearch/dinov2` hub repo into `~/.cache/torch/hub/` (standard `torch.hub` cache layout).
-2. **Datasets**: Set `SPECPRO_DATA_PREFIX` to the root folder containing:
-   - `datasets/COCO2017_K/` (`val2017` images + `instances_val2017.json`)
-   - `datasets/DIOR/`, `datasets/AI-TOD/`, `datasets/DOTA-v1.0/` (1024×1024 stride-824 chips for HBB evaluation)
-   - Split JSON files matching the SHA-256 digests recorded in `configs/support_and_dota_isolation_manifest.json`.
+2. **Datasets & Path Mapping**: Set `SPECPRO_DATA_PREFIX` to a local data root following the layout expected by `scripts/eval_specpro_fsod.py` and `scripts/train_coco_source.py`:
+   - `datasets/COCO2017_K/` (`val2017/` images + `annotations/instances_val2017.json`)
+   - `datasets/DIOR/`, `datasets/AI-TOD/`, `datasets/DOTA-v1.0/` (including `chips_1024_gap200/val/` tiled 1024×1024 stride-824 chips and parent-scene annotation/mapping JSONs)
+   - Few-shot support split JSON files (`fsod_splits/`) whose SHA-256 digests and scene-isolation checks are audited in `configs/support_and_dota_isolation_manifest.json` (`configs/` stores only the manifest; raw datasets and split files are supplied locally under `SPECPRO_DATA_PREFIX`).
 3. **Optional AnyUp Baseline**: Clone the official [AnyUp](https://github.com/wimmerth/anyup) repository into `third_party/anyup` if reproducing the AnyUp comparison scripts.
 
 ---
 
 ## Quick Start
 
-### 1. Source Pretraining on COCO-4,500
+### 1. Source Pretraining on COCO-4,500 (Two-Stage Set A Curriculum)
+> **Split Note:** `train_coco_source.py` defaults to `--split-mode set_b` (shuffling all `5,000` COCO `val2017` IDs, `e539cc21`/`333ca4e3`, as documented in Section V-A of the paper). Pass `--split-mode set_a` to reproduce the exact `4,952` non-crowd-filtered **Set A** split (`train` SHA-256 prefix `0203e655`, `val452` prefix `5101b24a`) used by our canonical checkpoints.
+
 ```bash
 export SPECPRO_DATA_PREFIX=/path/to/your/data_root
 
-# Stage 1 (10 epochs @ 448 px) + Stage 2 (3 epochs @ 672 px)
+# Stage 1: 10 epochs @ 448 px -> checkpoints/specpro_haar_cxcywh_s1_best.pth
 python scripts/train_coco_source.py \
+  --split-mode set_a \
   --stem-type haar \
   --anchor-mode ortho_reg \
   --fusion-mode gated \
   --box-param cxcywh \
+  --img-size 448 \
+  --epochs 10 \
+  --lr 2.5e-4 \
+  --tag haar_cxcywh_s1 \
+  --save-dir checkpoints
+
+# Stage 2: 3 epochs @ 672 px -> checkpoints/specpro_haar_cxcywh_s2_best.pth
+python scripts/train_coco_source.py \
+  --split-mode set_a \
+  --stem-type haar \
+  --anchor-mode ortho_reg \
+  --fusion-mode gated \
+  --box-param cxcywh \
+  --img-size 672 \
+  --epochs 3 \
+  --lr 1e-4 \
+  --resume checkpoints/specpro_haar_cxcywh_s1_best.pth \
+  --tag haar_cxcywh_s2 \
   --save-dir checkpoints
 ```
-Swap `--stem-type rgb_conv`, `--anchor-mode none`, `--anchor-mode unreg_skip`, `--anchor-mode ortho_align_nogram`, or `--fusion-mode static` to train the retrained architectural controls reported in Table VI.
+Swap `--stem-type rgb_conv`, `--anchor-mode none`, `--anchor-mode linear_unreg`, `--anchor-mode ortho_align_nogram`, or `--fusion-mode static` (adjusting `--tag` accordingly) to train the retrained architectural controls reported in Table VI.
 
 ### 2. Unified 5-Seed Evaluation (TF & Proto-Mask FT)
 ```bash

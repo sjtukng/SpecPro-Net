@@ -168,7 +168,7 @@ def extract_pcb_roi_feats(pcb_body, img_t, boxes_xyxy, img_hw):
 
 
 def train_defrcn_coco4500(save_path, epochs=13, batch_size=8, img_size=672, device="cuda:0"):
-    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
     coco = COCO(f"{data_prefix}/datasets/COCO2017_K/annotations/instances_val2017.json")
     img_dir = f"{data_prefix}/datasets/COCO2017_K/val2017"
     all_ids = sorted(coco.getImgIds())
@@ -339,7 +339,7 @@ class ViTSimpleFPNDetector(nn.Module):
 
 
 def train_cdvito_coco4500(save_path, epochs_s1=10, epochs_s2=3, device="cuda:0"):
-    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+    data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
     coco = COCO(f"{data_prefix}/datasets/COCO2017_K/annotations/instances_val2017.json")
     img_dir = f"{data_prefix}/datasets/COCO2017_K/val2017"
     all_ids = sorted(coco.getImgIds())
@@ -446,7 +446,7 @@ def eval_defrcn_dataset(base_ckpt, dataset, shots, seeds, eval_size=896, device=
     is_dota = dataset == "dota"
     chip_meta = None
     if is_dota:
-        data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+        data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
         chips = json.load(open(spec["chips_json"], "r"))["chips"]
         chip_meta = {}
         query_items = []
@@ -608,7 +608,7 @@ def eval_cdvito_dataset(base_ckpt, dataset, shots, seeds, eval_size=896, device=
     is_dota = dataset == "dota"
     chip_meta = None
     if is_dota:
-        data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+        data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
         chips = json.load(open(spec["chips_json"], "r"))["chips"]
         chip_meta = {}
         query_items = []

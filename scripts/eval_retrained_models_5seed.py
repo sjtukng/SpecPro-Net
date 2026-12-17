@@ -75,7 +75,7 @@ def main():
     is_dota = args.dataset == "dota"
     chip_meta = None
     if is_dota:
-        data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+        data_prefix = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
         chips = json.load(open(spec["chips_json"], "r"))["chips"]
         chip_meta = {}
         query_items = []

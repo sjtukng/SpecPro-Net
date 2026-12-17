@@ -4,7 +4,7 @@ from collections import Counter
 
 
 def audit():
-    p = os.environ.get("SPECPRO_DATA_PREFIX", "/mnt/ssd2/specpro_root")
+    p = os.environ.get("SPECPRO_DATA_PREFIX", "./data_root")
     report = {}
 
     # 1. DIOR audit

@@ -88,7 +88,7 @@ def main():
     ensure_pyarrow()
     import pyarrow.parquet as pq
 
-    base = "/mnt/ssd2/specpro_root/datasets/COCO2017_K"
+    base = "./data_root/datasets/COCO2017_K"
     img_dir = os.path.join(base, "val2017")
     ann_dir = os.path.join(base, "annotations")
     pq_dir = os.path.join(base, "_parquet")

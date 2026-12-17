@@ -311,7 +311,7 @@ def main():
     # STAGE 2: FSC-UPSAMPLER & L24 ANCHOR (x=4.32..8.24, y=1.96..6.48)
     # ==========================================================================
     rbox(ax, 4.32, 1.96, 3.92, 4.52, fc="#F8FAFC", ec="#94A3B8", lw=1.25, rad=0.13, zorder=1)
-    ax.text(4.46, 6.28, "2. FSC-Upsampler & Anchor", ha="left", va="center",
+    ax.text(4.46, 6.28, "FSC-Upsampler & Anchor", ha="left", va="center",
             fontsize=10.4, fontweight="bold", color="#1E3A8A", zorder=3)
     tag_pill(ax, 8.16, 6.40, "SRC+FT", fc="#FEE2E2", ec="#DC2626", tc="#991B1B", w=0.74, h=0.22, fs=8.3)
 
@@ -357,7 +357,7 @@ def main():
     # STAGE 3: PROPOSALS & ADAPTATION (x=8.50..11.96, y=1.96..6.48)
     # ==========================================================================
     rbox(ax, 8.50, 1.96, 3.46, 4.52, fc="#FFFBEB", ec="#F59E0B", lw=1.3, rad=0.13, zorder=1)
-    ax.text(8.66, 6.27, "3. Proposals & Adapt.", ha="left", va="center",
+    ax.text(8.66, 6.27, "Proposals & Adapt.", ha="left", va="center",
             fontsize=10.6, fontweight="bold", color="#92400E", zorder=3)
     tag_pill(ax, 11.88, 6.40, "SRC+FT", fc="#FEE2E2", ec="#DC2626", tc="#991B1B", w=0.78, h=0.22, fs=8.6)
 
@@ -394,7 +394,7 @@ def main():
     # STAGE 4: DUAL-SPACE RECOGNITION (x=12.40..16.38, y=1.96..6.48)
     # ==========================================================================
     rbox(ax, 12.40, 1.96, 3.98, 4.52, fc="#ECFDF5", ec="#10B981", lw=1.3, rad=0.13, zorder=1)
-    ax.text(14.39, 6.27, "4. Dual-Space Recognition", ha="center", va="center",
+    ax.text(14.39, 6.27, "Dual-Space Recognition", ha="center", va="center",
             fontsize=10.6, fontweight="bold", color="#065F46", zorder=3)
 
     # 4A. LRD-Proto Bottom-60% Filter

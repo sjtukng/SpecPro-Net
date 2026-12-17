@@ -100,7 +100,7 @@ def main():
     w3 = 0.26
     r_rp = ax.bar(xp - w3, rand_pur, w3, label="Random Baseline Purity", color="#94A3B8", zorder=2)
     r_qp = ax.bar(xp, q60_pur, w3, label="Ring Filter (q=60%) Purity", color="#059669", zorder=2)
-    r_qr = ax.bar(xp + w3, q60_rej, w3, label="Mean GT-Token Rejection (vs. 39.58% Rand.)", color="#7C3AED", zorder=2)
+    r_qr = ax.bar(xp + w3, q60_rej, w3, label="GT-Token Rejection", color="#7C3AED", zorder=2)
     ax.axhline(0.3958, color="#7C3AED", ls=":", lw=1.2, alpha=0.75, zorder=1)
     for b in list(r_rp) + list(r_qp) + list(r_qr):
         h = b.get_height()

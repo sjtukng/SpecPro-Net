@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -362,6 +363,13 @@ def main():
     parser.add_argument("--anchor-mode", type=str, default="ortho_reg", choices=["ortho_reg", "ortho_align_nogram", "linear_unreg", "none"])
     parser.add_argument("--fusion-mode", type=str, default="gated", choices=["gated", "static"])
     parser.add_argument("--box-param", type=str, default="ltrb", choices=["ltrb", "cxcywh"])
+    parser.add_argument(
+        "--split-mode",
+        type=str,
+        default="set_b",
+        choices=["set_b", "set_a"],
+        help="COCO-4,500 split: set_b (default, 5000->4500/500, e539cc21) or set_a (non-crowd 4952->4500/452, 0203e655/5101b24a used by canonical checkpoints)",
+    )
     parser.add_argument("--save-dir", type=str, default=os.path.join(ROOT_DIR, "checkpoints"))
     parser.add_argument("--log-json", type=str, default="")
     args = parser.parse_args()
@@ -389,10 +397,16 @@ def main():
     img_dir = f"{data_prefix}/datasets/COCO2017_K/val2017"
     coco = COCO(ann_path)
     all_ids = sorted(coco.getImgIds())
+    if args.split_mode == "set_a":
+        all_ids = [iid for iid in all_ids if len(coco.getAnnIds(imgIds=iid, iscrowd=False)) > 0]
     rng = random.Random(42)
     rng.shuffle(all_ids)
     train_ids = all_ids[:4500]
     val_ids = all_ids[4500:]
+    if rank == 0:
+        tr_sha = hashlib.sha256(",".join(str(x) for x in sorted(train_ids)).encode("utf-8")).hexdigest()[:8]
+        va_sha = hashlib.sha256(",".join(str(x) for x in sorted(val_ids)).encode("utf-8")).hexdigest()[:8]
+        print(f"[Split:{args.split_mode}] train={len(train_ids)} (sha={tr_sha}), val={len(val_ids)} (sha={va_sha})", flush=True)
 
     ram_cache = {}
     for iid in all_ids:
