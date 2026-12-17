@@ -89,10 +89,27 @@ pip install -r requirements.txt
 
 ### Pretrained Backbones & Datasets
 1. **DINOv2-ViT-L/14**: Download `dinov2_vitl14_pretrain.pth` and the `facebookresearch/dinov2` hub repo into `~/.cache/torch/hub/` (standard `torch.hub` cache layout).
-2. **Datasets & Path Mapping**: Set `SPECPRO_DATA_PREFIX` to a local data root following the layout expected by `scripts/eval_specpro_fsod.py` and `scripts/train_coco_source.py`:
-   - `datasets/COCO2017_K/` (`val2017/` images + `annotations/instances_val2017.json`)
-   - `datasets/DIOR/`, `datasets/AI-TOD/`, `datasets/DOTA-v1.0/` (including `chips_1024_gap200/val/` tiled 1024×1024 stride-824 chips and parent-scene annotation/mapping JSONs)
-   - Few-shot support split JSON files (`fsod_splits/`) whose SHA-256 digests and scene-isolation checks are audited in `configs/support_and_dota_isolation_manifest.json` (`configs/` stores only the manifest; raw datasets and split files are supplied locally under `SPECPRO_DATA_PREFIX`).
+2. **Datasets & Exact Path Layout**: Set `SPECPRO_DATA_PREFIX` to a local data root matching the exact paths read by `scripts/train_coco_source.py` and `scripts/eval_specpro_fsod.py` (or adjust `get_dataset_spec()` in `scripts/eval_specpro_fsod.py` to match your local layout):
+   ```text
+   $SPECPRO_DATA_PREFIX/
+   ├── datasets/
+   │   ├── COCO2017_K/
+   │   │   ├── val2017/
+   │   │   └── annotations/instances_val2017.json
+   │   ├── AI-TOD/
+   │   │   ├── train/images/
+   │   │   ├── val/images/
+   │   │   └── annotations/aitod_val_v2.json
+   │   └── DOTA-v1.0/chips_1024_gap200/{train,val}/
+   └── projects/
+       ├── PF_RPN_SR/
+       │   ├── data/DIOR/annotations/{test.json, {shot}_shot_seed{seed}.json, 5_shot.json}
+       │   ├── c0_datasets/DIOR/{train,test}/
+       │   ├── c0_datasets/DOTA/annotations/{shot}_shot_seed{seed}.json
+       │   └── runs/scqe_v1/splits/dota_v1_hbb/{val_parents_hbb.json, val_chips_1024_gap200.json}
+       └── specpro_fsod_2026/configs/aitod_splits/{shot}_shot_seed{seed}.json
+   ```
+   - `configs/support_and_dota_isolation_manifest.json` audits the exact SHA-256 digests, filename/category counts, and scene-isolation checks for all 48 support split JSONs (and the deterministic DIOR official 5-shot split). Obtain raw images/annotations from the official COCO, DIOR, AI-TOD-v2, and DOTA-v1.0 releases (tiling DOTA into `1024×1024` stride-824 chips), and construct or place K-shot COCO-format support JSONs matching the audited manifest digests (or regenerate the manifest via `scripts/export_split_manifest.py` for custom splits).
 3. **Optional AnyUp Baseline**: Clone the official [AnyUp](https://github.com/wimmerth/anyup) repository into `third_party/anyup` if reproducing the AnyUp comparison scripts.
 
 ---
@@ -105,7 +122,7 @@ pip install -r requirements.txt
 ```bash
 export SPECPRO_DATA_PREFIX=/path/to/your/data_root
 
-# Stage 1: 10 epochs @ 448 px -> checkpoints/specpro_haar_cxcywh_s1_best.pth
+# Stage 1: 10 epochs @ 448 px -> checkpoints/specpro_haar_cxcywh_s1_{best,last}.pth
 python scripts/train_coco_source.py \
   --split-mode set_a \
   --stem-type haar \
@@ -114,6 +131,8 @@ python scripts/train_coco_source.py \
   --box-param cxcywh \
   --img-size 448 \
   --epochs 10 \
+  --batch-size 8 \
+  --eval-every 5 \
   --lr 2.5e-4 \
   --tag haar_cxcywh_s1 \
   --save-dir checkpoints
@@ -127,8 +146,10 @@ python scripts/train_coco_source.py \
   --box-param cxcywh \
   --img-size 672 \
   --epochs 3 \
+  --batch-size 6 \
+  --eval-every 1 \
   --lr 1e-4 \
-  --resume checkpoints/specpro_haar_cxcywh_s1_best.pth \
+  --resume checkpoints/specpro_haar_cxcywh_s1_last.pth \
   --tag haar_cxcywh_s2 \
   --save-dir checkpoints
 ```
